@@ -1,0 +1,493 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TARUNI | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #511947;
+            --card-color: #111827;
+            --accent: #3b82f6;
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1f2937 0, #020617 45%);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Top navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid rgba(55, 65, 81, 0.6);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 1.2rem;
+            font-size: 0.95rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* Layout */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 5rem 1.5rem 3rem; /* extra top padding for fixed header */
+        }
+
+        section {
+            padding: 3rem 1.5rem;
+            margin-top: 1.5rem;
+            background: linear-gradient(145deg, #020617, #020617 40%, #0b1120 100%);
+            border-radius: 18px;
+            border: 1px solid rgba(55, 65, 81, 0.8);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+        }
+
+        section:first-of-type {
+            margin-top: 5.5rem;
+        }
+
+        h1, h2 {
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        p {
+            color: var(--text-muted);
+            max-width: 70ch;
+        }
+
+        .tagline {
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid rgba(55, 65, 81, 0.9);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 999px;
+            border: 3px solid rgba(59, 130, 246, 0.5);
+            display: block;
+            margin: 0 auto 1rem;
+            object-fit: cover;
+            background: radial-gradient(circle at top, #1f2937 0, #020617 60%);
+        }
+
+        .about-right {
+            text-align: center;
+        }
+
+        .about-right p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Education / Skills / Projects */
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+        }
+
+        .item {
+            padding: 1rem 1.2rem;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(55, 65, 81, 0.9);
+        }
+
+        .item-title {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .item-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .item-meta {
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-top: 0.25rem;
+        }
+
+        /* Skills */
+        .skill-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.65rem;
+        }
+
+        .skill-name {
+            font-size: 0.9rem;
+        }
+
+        .skill-bar {
+            flex: 1;
+            height: 6px;
+            margin-left: 1rem;
+            background: #020617;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #3b82f6, #22c55e);
+        }
+
+        /* Projects */
+        .project-tag {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 0.4rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.4fr);
+            gap: 2rem;
+        }
+
+        .contact-list p {
+            margin-bottom: 0.4rem;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        form {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        input, textarea {
+            background: #020617;
+            border: 1px solid rgba(55, 65, 81, 0.9);
+            border-radius: 10px;
+            padding: 0.5rem 0.75rem;
+            color: var(--text-main);
+            font: inherit;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #6b7280;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 0.5rem;
+            padding: 0.55rem 1.2rem;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.35);
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem 2.5rem;
+            font-size: 0.8rem;
+            color: #6b7280;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            color: #6b7280;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-grid,
+            .two-column,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 2.5rem 1.25rem;
+            }
+
+            main {
+                padding-inline: 1rem;
+            }
+
+            nav a {
+                margin-left: 0.75rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="nav-container">
+        <div class="logo">TARUNI</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+
+<main>
+    <!-- About -->
+    <section id="about">
+        <div class="about-grid">
+            <div>
+                <h2>ABOUT</h2>
+                <h1>I am Taruni </h1>
+                <p class="tagline">Frontend Developer  • Lifelong Learner</p>
+                <p>
+                    I am a frontend developer with a strong interest in building clean, responsive, and user‑friendly websites. 
+                    I enjoy turning ideas into real products using HTML, CSS, and JavaScript.
+                     Currently, I am focusing on improving my problem‑solving skills and learning modern frameworks to become a full‑stack developer
+                      in the future.
+                </p>
+               
+            </div>
+           
+        
+         <div class="about-right">
+                <!-- Replace src with your own image -->
+                <img src="pic.jpeg"  class="avatar">
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+        <h2>EDUCATION</h2>
+        <div class="three-row">
+            <div class="item">
+                <div class="item-title">B.Tech in Computer Science</div>
+                <div class="item-subtitle">KL University</div>
+                <div class="item-meta">2025 – 2029 • CGPA: 9.87/10</div>
+            </div>
+            <div class="item">
+                <div class="item-title">Intermediate (MPC)</div>
+                <div class="item-subtitle">Narayana Junior College</div>
+                <div class="item-meta">2023 – 2025 • Percentage: 95%</div>
+            </div>
+            <div class="item">
+                <div class="item-title">School</div>
+                <div class="item-subtitle">Revathi high school</div>
+                <div class="item-meta">2022 – 2023 • GPA:10</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2>SKILLS</h2>
+        <div class="two-column">
+            <div>
+                <div class="skill-row">
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                    </ul>
+                   
+                </div>
+              
+                <div class="skill-row">
+                     <ul>
+                        <li>JAVA</li>
+                        <li>C</li>
+                        <li>PYTHON</li>
+                    </ul>
+                  
+               </div>
+            </div>
+           
+        </div>
+    </section>
+
+    <!-- Projects -->
+   <section id="projects">
+    <h2>PROJECTS</h2>
+
+    <div class="two-column">
+
+        <!-- Project 1 -->
+        <div class="item">
+            <div class="item-title">Personal Portfolio Website</div>
+            <p>
+                Single-page responsive portfolio to showcase my work, skills,
+                and contact details, built with HTML and CSS.
+            </p>
+            <div class="project-tag">HTML • CSS</div><br>
+            <a href="#" class="project-link" target="_blank">
+                View Project >
+            </a>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="item">
+            <div class="item-title">Tourism Website</div>
+            <p>
+                A single-page responsive tourism website designed to showcase
+                popular destinations, travel packages, image galleries,
+                and contact information. It provides a clean UI and smooth
+                navigation for a better user experience.
+            </p>
+            <div class="project-tag">HTML • CSS</div><br>
+            <a href="index.html" class="project-link" target="_blank">
+                View Project >
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2>CONTACT</h2>
+        <div class="contact-grid">
+            <div class="contact-list">
+                <p><span class="highlight">Email:</span> tarunim2008@gmail.com</p>
+                <p><span class="highlight">Phone:</span> +91-9708865323</p>
+                <p><span class="highlight">LinkedIn:</span> linkedin.com/in/taruni</p>
+                <p><span class="highlight">GitHub:</span> github.com/taruni</p>
+               
+            </div>
+           
+    </section>
+</main>
+
+
+</body>
+</html>

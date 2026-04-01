@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Journal | MindCare AI</title>
+  <link rel="stylesheet" href="journal.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>🧠 MindCare</h2>
+
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="mood.html">Mood</a>
+      <a href="journal.html" class="active">Journal</a>
+    </nav>
+
+    <div class="entries">
+      <h4>Recent Entries</h4>
+      <ul>
+        <li>🌿 Feeling calm</li>
+        <li>😔 Stress day</li>
+        <li>😊 Happy moment</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="journal-main">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <h1>My Journal</h1>
+      <span class="status">● Auto Saved</span>
+    </div>
+
+    <!-- Mood Selector -->
+    <div class="mood-select">
+      <p>How do you feel?</p>
+      <div class="moods">
+        <button>😊</button>
+        <button>😔</button>
+        <button>😡</button>
+        <button>🧘</button>
+      </div>
+    </div>
+
+    <!-- Journal Area -->
+    <div class="editor">
+      <textarea placeholder="Start writing your thoughts..."></textarea>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button class="save">Save Entry</button>
+      <button class="clear">Clear</button>
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>
